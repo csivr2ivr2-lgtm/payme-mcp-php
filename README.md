@@ -1,2 +1,6 @@
-# payme-mcp-php
-PayMe read-only MCP server in PHP for shared hosting
+# PayMe MCP — PHP
+PHP 8.2+ (cURL and OpenSSL), Apache/LiteSpeed with rewrite rules. No Node.js, npm or Composer.
+Read-only five tools. Legacy stateless JSON-RPC MCP handshake (2025-11-25, 2025-06-18, 2025-03-26); modern 2026-07-28 discovery is not implemented. No financial writes.
+Deploy index.php and .htaccess to the subdomain document root. Copy config.example.php outside the web root as payme-mcp-config.php (default: parent directory of document root when index.php is at root), or set PAYME_MCP_CONFIG to its absolute path. Keep it private, use file permissions 600 where supported. Never commit populated values.
+Use HTTPS. Configure an external OAuth authorization server that supports ChatGPT client registration and PKCE, issues RS256 JWT access tokens with audience equal to the MCP URL, scope payme:read, and the authorized account owner's subject. Paste its RSA public signing key (not private key) into the server config. Rotate the pinned public key when provider rotates. OAuth authorization server is NOT included. No unauthenticated mode.
+Start with sandbox credentials. GET /health checks PHP only; POST /mcp without authorization must fail (401 when configured). Test authenticated MCP in sandbox before live mode. PHP CLI: php -l index.php and php tests.php. No production verification performed.

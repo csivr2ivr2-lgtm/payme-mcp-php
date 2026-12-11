@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+RewriteRule ^(?:mcp|health|\.well-known/oauth-protected-resource(?:/mcp)?)/?$ index.php [L]
+<FilesMatch "^(?:config.*|\.env.*|composer\.(json|lock)|README\.md)$">
+  Require all denied
+</FilesMatch>
